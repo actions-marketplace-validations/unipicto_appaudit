@@ -1840,7 +1840,7 @@ def unpack(scan: Scan, dest: Path) -> int:
             continue
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(vf.data)
-        os.chmod(out, 0o644)
+        os.chmod(out, 0o600)   # review copy of untrusted files: owner read/write only, never executable
         n += 1
     return n
 
