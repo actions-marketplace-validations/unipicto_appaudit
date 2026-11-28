@@ -3,6 +3,15 @@
 All notable changes are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 The plugin, its skills and the standalone skill share one version number from 4.2.0 on.
 
+## [Unreleased]
+
+### Fixed
+- `scan_extension.py --unpack`: the review copy of an untrusted package is now readable by its
+  owner only (`0600`, was `0644`). Found by CodeQL (alert #4, `py/overly-permissive-file`).
+- `tools/release_check.py` no longer prints matched e-mail addresses or user-folder paths in full;
+  it shows the first three characters and the length, so personal data found in a commit is not
+  copied into public CI logs.
+
 ## [4.4.2] - 2026-11-22
 
 Clearer Marketplace listing and CodeQL for this repository. No change to the plugin or skills.
