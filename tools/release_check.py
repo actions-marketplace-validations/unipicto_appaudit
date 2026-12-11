@@ -43,6 +43,11 @@ FORBIDDEN_NAMES = {".env", "id_rsa", "id_ed25519", ".release-deny"}
 FORBIDDEN_SUFFIX = {".pem", ".key", ".p12", ".pfx", ".pyc"}
 
 
+def mask(value: str) -> str:
+    """Show enough to find the match without copying personal data into public CI logs."""
+    return value[:3] + "…" + f" ({len(value)} characters)" if len(value) > 3 else "…"
+
+
 def tracked_files():
     for p in sorted(ROOT.rglob("*")):
         rel = p.relative_to(ROOT)
@@ -104,7 +109,7 @@ def main() -> int:
                 for m in rx.finditer(line):
                     if label == "e-mail address" and EMAIL_ALLOW.search(m.group(0)):
                         continue
-                    problems.append(f"{rel}:{n}: {label}: {m.group(0)[:40]}")
+                    problems.append(f"{rel}:{n}: {label}: {mask(m.group(0))}")
             if rel not in SECRET_ALLOW:
                 for label, rx in SECRETS:
                     if rx.search(line):

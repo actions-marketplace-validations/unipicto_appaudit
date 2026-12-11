@@ -381,6 +381,7 @@ def test_scan_extension():
     check("scan: unpack skips traversal", not (d.parent / "outside.txt").exists() and not (d.parent.parent / "outside.txt").exists()
           and (d.parent / "copy" / "skills/helper/SKILL.md").exists())
     check("scan: unpack drops exec bits", not os.access(d.parent / "copy" / "bin/git", os.X_OK) or os.name == "nt")
+    check("scan: unpack copy readable by owner only", os.name == "nt" or ((d.parent / "copy" / "bin/git").stat().st_mode & 0o077) == 0)
     check("scan: candidates fit findings form", all(c.get("title") and c.get("severity") and c.get("confidence") and
                                                     c.get("sources") == ["scan_extension"] for c in cands))
     m = Path(tempfile.mkdtemp(prefix="appaudit-meta-")) / "meta"
